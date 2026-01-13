@@ -1,0 +1,8 @@
+*/*.swp
+*.bin
+*.dump
+*.elf
+*.map
+*.srec
+*/*.o
+*/*.bak

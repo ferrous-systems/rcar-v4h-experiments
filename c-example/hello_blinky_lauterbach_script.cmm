@@ -1,0 +1,39 @@
+RESet
+SYStem.RESet
+SYStem.CPU R8A779G-CR52
+CORE.ASSIGN 1.
+SYStem.CONFIG COREDEBUG Base DAP:0x80c10000
+SYStem.CONFIG CTI Base DAP:0x80c20000
+SYStem.CONFIG GICD Type GICv3
+SYStem.CONFIG GICD Base 0xF0000000
+SYStem.CONFIG GICR Base 0xF0000000
+SYStem.JtagClock 40.MHz
+SYStem.Option.ResBreak off
+SYStem.Option.TRST on
+SYStem.Option.EnReset on
+SYStem.Option WaitReset 200ms
+SYStem.MemAccess DAP
+SYStem.Mode Attach
+Break.Select Program Onchip
+SYStem.Mode Go
+Break
+WAIT !STATE.RUN()
+
+// MPU reinitialization
+Register.Set M 0x1a // Set Cortex R52 to hypervisor mode
+
+
+// Load our binary
+data.load.elf "/home/steradian/0_hpc/Dummy_RTOS/dummy_rtos.elf"
+
+
+// breakpoints have some issues, before MPU is fully programmed:
+break.config.method program onchip
+break.config.method read onchip
+break.config.method write onchip
+
+// Dummy RTOS
+Break.Set rtos_main /SOFT /Program
+
+go
+
