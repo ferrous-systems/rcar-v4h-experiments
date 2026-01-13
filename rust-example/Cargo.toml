@@ -1,0 +1,24 @@
+[package]
+authors = ["Jonathan Pallant <jonathan.pallant@ferrous-systems.com>"]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+name = "rcarv4h-rust-demo"
+description = "Rust Demo for the Renesas R-Car V4H Real-Time Cores"
+readme = "README.md"
+repository = "https://github.com/ferrous-systems/rcar-v4h-experiments.git"
+rust-version = "1.86"
+version = "0.1.0"
+
+[dependencies]
+arbitrary-int = "2"
+arm-dcc = "0.1"
+arm-gic = "0.7.1"
+bitbybit = "1.4"
+aarch32-cpu = { version = "0.1", features=["critical-section-single-core"] }
+aarch32-rt = "0.1"
+derive-mmio = "0.6"
+panic-dcc = "0.1"
+semihosting = { version = "0.1.20", features = ["stdio"] }
+
+[build-dependencies]
+arm-targets = "0.4"
