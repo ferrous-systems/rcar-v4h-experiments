@@ -19,3 +19,6 @@ derive-mmio = "0.6"
 
 [build-dependencies]
 arm-targets = "0.4"
+
+[profile.dev]
+opt-level = 1
