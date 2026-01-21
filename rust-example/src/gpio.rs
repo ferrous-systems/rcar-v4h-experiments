@@ -6,7 +6,7 @@ pub const PFC_DOMAIN0_GROUP7_BASE_RW: usize = 0xE606_1800;
 #[repr(C)]
 #[derive(derive_mmio::Mmio)]
 pub struct GpioGroup {
-    /// LSI Multiplexed Pin Setting Mask Register.
+    /// (0x000) LSI Multiplexed Pin Setting Mask Register.
     ///
     /// Writing a value to any register from among the GPIO/peripheral function
     /// select register GPSR, peripheral function select registers, DRV control
@@ -17,15 +17,15 @@ pub struct GpioGroup {
     /// Register PSER is enabled by writing the inverse of the value to this
     /// register
     pmmr: u32,
-    /// LSI Multiplexed Pin Setting Mask Enable Register
+    /// (0x04) LSI Multiplexed Pin Setting Mask Enable Register
     pmer: u32,
     /// Padding
     _reserved0: [u32; 6],
-    /// Domain protection register N
+    /// (0x020) Domain protection register N
     dmpr: [u32; 4],
     /// Padding
     _reserved1: [u32; 4],
-    /// GPIO/Peripheral Function Select Register.
+    /// (0x040) GPIO/Peripheral Function Select Register.
     ///
     /// * `0` = GPIO
     /// * `1` = Peripheral
@@ -34,111 +34,109 @@ pub struct GpioGroup {
     gpsr: u32,
     /// Padding
     _reserved2: [u32; 7],
-    /// Peripheral Function Select Registers
+    /// (0x60) Peripheral Function Select Registers
     ///
     /// Note: Requires PMMR unlock
     ipsr: [u32; 4],
     /// Padding
     _reserved3: [u32; 4],
-    /// DRV Control Register
+    /// (0x080) DRV Control Register
     ///
     /// Note: Requires PMMR unlock
     drvctrl: [u32; 4],
     /// Padding
     _reserved4: [u32; 4],
-    /// POWER Condition Control Register
+    /// (0x0A0) POWER Condition Control Register
     ///
     /// Note: Requires PMMR unlock
     poc: u32,
     /// Padding
     _reserved5: [u32; 7],
-    /// LSI pin pull-enable register
+    /// (0x0C0) LSI pin pull-enable register
     ///
     /// Note: Requires PMMR unlock
     puen: u32,
     /// Padding
     _reserved6: [u32; 7],
-    /// LSI pin pull-up/down register
+    /// (0x0E0) LSI pin pull-up/down register
     ///
     /// Note: Requires PMMR unlock
     pud: u32,
     /// Padding
     _reserved7: [u32; 7],
-    /// Module Select Register
+    /// (0x100) Module Select Register
     ///
     /// Note: Requires PMMR unlock
     modsel: u32,
     /// Padding
     _reserved8: [u32; 7],
-    /// TDSEL Control Register
+    /// (0x120) TDSEL Control Register
     ///
     /// Note: Requires PMMR unlock
     tdsel: [u32; 2],
     /// Padding
     _reserved9: [u32; 14],
-    /// Port Safe state Enable Register
+    /// (0x160) Port Safe state Enable Register
     ///
     /// Note: Requires PMMR unlock
     pser: u32,
-    /// Port Safe state Select Register
+    /// (0x164) Port Safe state Select Register
     ///
     /// Note: Requires PMMR unlock
     pssr: [u32; 2],
-    /// Port Safe state Select Register 1
-    ps1sr: u32,
     /// Padding
     _reserved10: [u32; 5],
-    /// General IO/interrupt Switching Register
+    /// (0x180) General IO/interrupt Switching Register
     iointsel: u32,
-    /// General input/output Switching Register
+    /// (0x184) General input/output Switching Register
     ///
     /// * `1` = Output
     /// * `0` = Input
     inoutsel: u32,
-    /// General Output Register
+    /// (0x188) General Output Register
     ///
     /// * `1` = High
     /// * `0` = Low
     outdt: u32,
-    /// General Input Register
+    /// (0x18C) General Input Register
     #[mmio(PureRead)]
     indt: u32,
-    /// Interrupt Display Register
+    /// (0x190) Interrupt Display Register
     #[mmio(PureRead)]
     intdt: u32,
-    /// Interrupt Clear Register
+    /// (0x194) Interrupt Clear Register
     #[mmio(Write)]
     intclr: u32,
-    /// Interrupt Mask Register
+    /// (0x198) Interrupt Mask Register
     intmsk: u32,
-    /// Interrupt Mask Clear Register
+    /// (0x19C) Interrupt Mask Clear Register
     #[mmio(Write)]
     mskclr: u32,
-    /// Positive/Negative Logic Select Register
+    /// (0x1A0) Positive/Negative Logic Select Register
     ///
     /// * `0` - Positive Logic
     /// * `1` - Negative Logic
     posne: u32,
-    /// Edge/Level Select Register
+    /// (0x1A4) Edge/Level Select Register
     ///
     /// * `0` - Level
     /// * `1` - Edge
     edgelevel: u32,
-    /// Chattering Prevention On/Off Register
+    /// (0x1A8) Chattering Prevention On/Off Register
     filonoff: u32,
-    /// Chatting Prevention Clock Select Register
+    /// (0x1AC) Chatting Prevention Clock Select Register
     filclksel: u32,
     /// Padding
     _reserved11: [u32; 4],
-    /// Output Data Select Register
+    /// (0x1C0) Output Data Select Register
     outdtsel: u32,
-    /// Output Data High Register
+    /// (0x1C4) Output Data High Register
     outdth: u32,
-    /// Output Data Low Register
+    /// (0x1C8) Output Data Low Register
     outdtl: u32,
-    /// One edge/Both edge Select Register
+    /// (0x1CC) One edge/Both edge Select Register
     bothedge: u32,
-    /// General Input Enable Register
+    /// (0x1D0) General Input Enable Register
     inen: u32,
 }
 

@@ -51,12 +51,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c858caffa49edfc4ecc45a4bec37abd3e88041a2903816f10f990b7b41abc281"
 
 [[package]]
-name = "arm-dcc"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67039ca654718fb8c6acff38661f610c63c9b53e14509c78210be3a1f9e2defe"
-
-[[package]]
 name = "arm-gic"
 version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -142,15 +136,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "panic-dcc"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2bccfba15bcb1698b50f2185ec8c97236f9be068a9627f89e85c78657f2f85b"
-dependencies = [
- "arm-dcc",
-]
-
-[[package]]
 name = "proc-macro-error-attr2"
 version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -197,13 +182,10 @@ dependencies = [
  "aarch32-cpu",
  "aarch32-rt",
  "arbitrary-int 2.0.0",
- "arm-dcc",
  "arm-gic",
  "arm-targets",
  "bitbybit",
  "derive-mmio",
- "panic-dcc",
- "semihosting",
 ]
 
 [[package]]
@@ -220,12 +202,6 @@ checksum = "a0a69f884a1511aa811aa94e04559414a66b18ca63f50f84ca31e304f38bad0d"
 dependencies = [
  "zerocopy",
 ]
-
-[[package]]
-name = "semihosting"
-version = "0.1.21"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5669d73a3503b5d34db3359c8c87d1b33ba68b2630c153e340d106c15a8626a7"
 
 [[package]]
 name = "syn"

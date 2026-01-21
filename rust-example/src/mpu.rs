@@ -149,11 +149,9 @@ static MPU_CONFIG: El1Config = El1Config {
 pub fn enable() {
     let mut mpu = unsafe { El1Mpu::new() };
     if VERBOSE_DEBUGGING {
-        arm_dcc::dprintln!("MPU Config before:");
         for idx in 0..mpu.num_regions() {
             if let Some(region) = mpu.get_region(idx) {
                 if region.enable {
-                    arm_dcc::dprintln!("{:02}: {:?}", idx, region);
                 }
             }
         }
@@ -161,11 +159,9 @@ pub fn enable() {
 
     mpu.configure(&MPU_CONFIG).expect("MPU Config");
 
-    arm_dcc::dprintln!("MPU Config after:");
     for idx in 0..mpu.num_regions() {
         if let Some(region) = mpu.get_region(idx) {
             if region.enable {
-                arm_dcc::dprintln!("{:02}: {:?}", idx, region);
             }
         }
     }
