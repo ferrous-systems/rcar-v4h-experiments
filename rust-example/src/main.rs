@@ -16,7 +16,6 @@ fn kmain() -> ! {
         aarch32_cpu::asm::nop();
     }
 
-
     let mut gpio = unsafe { gpio::GpioGroup::new_domain0_group7() };
     // Set GP7[0..=2] as GPIO (0), not Peripheral (1)
     gpio.modify_with_pmmr(gpio::LockedField::Gpsr, |w| w & !0b111);
@@ -27,11 +26,10 @@ fn kmain() -> ! {
         // flip LEDs
         gpio.modify_outdt(|w| w ^ 0b111);
         // delay
-        for _ in 0..1_000_000 {
+        for _ in 0..100_000_000 {
             aarch32_cpu::asm::nop();
         }
     }
-
 }
 
 #[panic_handler]
