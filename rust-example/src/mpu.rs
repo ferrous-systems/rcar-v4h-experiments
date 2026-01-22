@@ -4,9 +4,6 @@
 //! any peripherals using the default MPU 'background' configuration that
 //! applies when the MPU is disabled.
 
-use crate::uart::Uart;
-use core::fmt::Write;
-
 use aarch32_cpu::{
     self as _,
     pmsav8::{
@@ -14,6 +11,7 @@ use aarch32_cpu::{
         RwAllocPolicy,
     },
 };
+use defmt::{println, Debug2Format};
 
 /// Enable extra debug output over DCC
 static VERBOSE_DEBUGGING: bool = false;
@@ -152,23 +150,23 @@ static MPU_CONFIG: El1Config = El1Config {
 pub fn enable() {
     let mut mpu = unsafe { El1Mpu::new() };
     if VERBOSE_DEBUGGING {
-        _ = writeln!(Uart, "Initial MPU state...");
+        println!("Initial MPU state...");
         for idx in 0..mpu.num_regions() {
             if let Some(region) = mpu.get_region(idx) {
                 if region.enable {
-                    _ = writeln!(Uart, "Region {}: {:?}", idx, region);
+                    println!("Region {}: {}", idx, Debug2Format(&region));
                 }
             }
         }
     }
 
-    _ = writeln!(Uart, "Set up MPU...");
+    println!("Set up MPU...");
     mpu.configure(&MPU_CONFIG).expect("MPU Config");
 
     for idx in 0..mpu.num_regions() {
         if let Some(region) = mpu.get_region(idx) {
             if region.enable {
-                _ = writeln!(Uart, "Region {}: {:?}", idx, region);
+                println!("Region {}: {}", idx, Debug2Format(&region));
             }
         }
     }

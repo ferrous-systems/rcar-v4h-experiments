@@ -16,6 +16,7 @@ bitbybit = "1.4"
 aarch32-cpu = { version = "0.1", features=["critical-section-single-core"] }
 aarch32-rt = "0.1"
 derive-mmio = "0.6"
+defmt = "1.0.1"
 
 [build-dependencies]
 arm-targets = "0.4"
