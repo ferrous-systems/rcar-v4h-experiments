@@ -11,7 +11,7 @@ use aarch32_cpu::{
         RwAllocPolicy,
     },
 };
-use defmt::{println, Debug2Format};
+use defmt::{Debug2Format, println};
 
 /// Enable extra debug output over DCC
 static VERBOSE_DEBUGGING: bool = false;
