@@ -13,10 +13,11 @@ version = "0.1.0"
 arbitrary-int = "2"
 arm-gic = "0.7.1"
 bitbybit = "1.4"
-aarch32-cpu = { version = "0.1", features=["critical-section-single-core"] }
+aarch32-cpu = { version = "0.1", features=["critical-section-multi-core"] }
 aarch32-rt = "0.1"
 derive-mmio = "0.6"
 defmt = "1.0.1"
+critical-section = "1.2.0"
 
 [build-dependencies]
 arm-targets = "0.4"

@@ -5,7 +5,7 @@
 use core::cell::UnsafeCell;
 use core::sync::atomic::{self, AtomicBool};
 
-use aarch32_cpu::{interrupt, register};
+use critical_section::RestoreState;
 
 #[defmt::global_logger]
 struct Logger;
@@ -13,35 +13,33 @@ struct Logger;
 static UART: Uart = Uart::new();
 
 struct Uart {
-    taken: AtomicBool,
+    cs_restore: UnsafeCell<RestoreState>,
     encoder: UnsafeCell<defmt::Encoder>,
-    interrupts_were_enabled: AtomicBool,
+    taken: AtomicBool,
 }
 
 impl Uart {
     const fn new() -> Self {
         Self {
-            taken: AtomicBool::new(false),
+            cs_restore: UnsafeCell::new(RestoreState::invalid()),
             encoder: UnsafeCell::new(defmt::Encoder::new()),
-            interrupts_were_enabled: AtomicBool::new(false),
+            taken: AtomicBool::new(false),
         }
     }
 
     fn acquire(&self) {
-        // FIXME this won't stop FIQ so we should early return in that context
-        let cpsr = register::Cpsr::read();
-        interrupt::disable();
+        // NOTE this won't stop FIQ but the handler is unsafe to implement so that's OK
+        let restore = unsafe { critical_section::acquire() };
 
         if self.taken.load(atomic::Ordering::Relaxed) {
             panic!("defmt logger taken reentrantly")
         }
 
         self.taken.store(true, atomic::Ordering::Relaxed);
-        self.interrupts_were_enabled
-            .store(cpsr.i(), atomic::Ordering::Relaxed);
 
         // SAFETY: inside a critical section
         unsafe {
+            self.cs_restore.get().write(restore);
             (*self.encoder.get()).start_frame(|encoded| {
                 for byte in encoded {
                     write_byte(*byte)
@@ -70,11 +68,9 @@ impl Uart {
         }
 
         self.taken.store(false, atomic::Ordering::Relaxed);
-        // re-enable interrupts if they were enabled in `acquire`
-        if self.interrupts_were_enabled.load(atomic::Ordering::Relaxed) {
-            unsafe {
-                interrupt::enable();
-            }
+        unsafe {
+            let restore = self.cs_restore.get().read();
+            critical_section::release(restore);
         }
     }
 

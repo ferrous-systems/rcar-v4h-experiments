@@ -223,6 +223,7 @@ dependencies = [
  "arm-gic",
  "arm-targets",
  "bitbybit",
+ "critical-section",
  "defmt",
  "derive-mmio",
 ]
