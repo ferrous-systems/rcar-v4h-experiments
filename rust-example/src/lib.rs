@@ -28,16 +28,11 @@ pub struct Peripherals {
 
 /// Initialise the CPU and get the peripherals
 pub fn init() -> Peripherals {
-    static TAKEN: AtomicBool = AtomicBool::new(false);
+    static FREE: AtomicBool = AtomicBool::new(true);
 
     mpu::enable();
 
-    if TAKEN
-        .compare_exchange(false, true, Relaxed, Relaxed)
-        .is_err()
-    {
-        panic!("Do not take periperals twice");
-    }
+    assert!(FREE.swap(false, Relaxed), "Peripherals already taken");
 
     defmt::debug!(
         "Rust running at {:?}",
