@@ -16,10 +16,10 @@ pub mod mpu;
 mod uart;
 
 /// Offset from PERIPHBASE for GIC Distributor
-pub const GICD_BASE_OFFSET: usize = 0x0000_0000usize;
+pub const GICD_BASE_OFFSET: usize = 0x0000_0000;
 
 /// Offset from PERIPHBASE for the first GIC Redistributor
-pub const GICR_BASE_OFFSET: usize = 0x0010_0000usize;
+pub const GICR_BASE_OFFSET: usize = 0x0010_0000;
 
 pub struct Peripherals {
     pub gic: GicV3<'static>,
@@ -59,7 +59,7 @@ pub fn init() -> Peripherals {
     let gicd = unsafe { UniqueMmioPointer::new(NonNull::new(gicd_base.cast()).unwrap()) };
     let gicr_base = NonNull::new(gicr_base.cast()).unwrap();
     let mut gic: GicV3 = unsafe { GicV3::new(gicd, gicr_base, 1, false) };
-    defmt::debug!("Calling git.setup(0)");
+    defmt::debug!("Calling gic.setup(0)");
     gic.setup(0);
     GicCpuInterface::set_priority_mask(0x80);
 
