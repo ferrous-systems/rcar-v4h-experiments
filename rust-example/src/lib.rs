@@ -5,7 +5,7 @@
 use core::ptr::NonNull;
 use core::sync::atomic::{AtomicBool, Ordering::Relaxed};
 
-use aarch32_cpu::generic_timer::El1VirtualTimer;
+use aarch32_cpu::generic_timer::{El1VirtualTimer, GenericTimer};
 use arm_gic::{
     UniqueMmioPointer,
     gicv3::{GicCpuInterface, GicV3},
@@ -103,3 +103,13 @@ core::arch::global_asm!(
         b       _default_start
     "#
 );
+
+/// Get the current uptime in microseconds.
+///
+/// Assumes a 16 MHz tick.
+pub fn uptime_us() -> u64 {
+    let vgt = unsafe { El1VirtualTimer::new() };
+    vgt.counter() / 16
+}
+
+defmt::timestamp!("{=u64:tus}", uptime_us());
