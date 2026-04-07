@@ -8,6 +8,7 @@ use arm_gic::{
     IntId,
     gicv3::{GicCpuInterface, Group, InterruptGroup, SgiTarget, SgiTargetGroup},
 };
+use rcarv4h_rust_demo::Peripherals;
 
 /// The PPI for the virutal timer, according to the Cortex-R52 Reference Manual
 ///
@@ -20,50 +21,39 @@ const SGI_ID: IntId = IntId::sgi(3);
 /// The entry-point to the Rust application.
 #[aarch32_rt::entry]
 fn main() -> ! {
-    let mut peripherals = rcarv4h_rust_demo::init();
+    let Peripherals {
+        mut gic,
+        mut virtual_timer,
+    } = rcarv4h_rust_demo::init();
     defmt::info!("Hello from Rust!");
     defmt::info!("Configure SGI...");
     // this is higher priority than the timer
-    peripherals
-        .gic
-        .set_interrupt_priority(SGI_ID, Some(0), 0x10)
+    gic.set_interrupt_priority(SGI_ID, Some(0), 0x10)
         .expect("SGI set_interrupt_priority");
-    peripherals
-        .gic
-        .set_group(SGI_ID, Some(0), Group::Group1NS)
+    gic.set_group(SGI_ID, Some(0), Group::Group1NS)
         .expect("SGI set_group");
-    peripherals
-        .gic
-        .enable_interrupt(SGI_ID, Some(0), true)
+    gic.enable_interrupt(SGI_ID, Some(0), true)
         .expect("SGI enable_interrupt");
 
     defmt::info!("Configure Timer Interrupt...");
     // this is lower priority than the SGI, so they will nest
-    peripherals
-        .gic
-        .set_interrupt_priority(VIRTUAL_TIMER_PPI, Some(0), 0x20)
+    gic.set_interrupt_priority(VIRTUAL_TIMER_PPI, Some(0), 0x20)
         .expect("Timer set_interrupt_priority");
-    peripherals
-        .gic
-        .set_group(VIRTUAL_TIMER_PPI, Some(0), Group::Group1NS)
+    gic.set_group(VIRTUAL_TIMER_PPI, Some(0), Group::Group1NS)
         .expect("Timer set_group");
-    peripherals
-        .gic
-        .enable_interrupt(VIRTUAL_TIMER_PPI, Some(0), true)
+    gic.enable_interrupt(VIRTUAL_TIMER_PPI, Some(0), true)
         .expect("Timer enable_interrupt");
 
-    peripherals.virtual_timer.enable(true);
-    peripherals.virtual_timer.interrupt_mask(false);
-    peripherals.virtual_timer.counter_compare_set(u64::MAX);
+    virtual_timer.enable(true);
+    virtual_timer.interrupt_mask(false);
+    virtual_timer.counter_compare_set(u64::MAX);
+    // Tick at 1 Hz
+    virtual_timer.countdown_set(virtual_timer.frequency_hz());
 
     defmt::info!("Enabling interrupts...");
     unsafe {
         aarch32_cpu::interrupt::enable();
     }
-
-    peripherals
-        .virtual_timer
-        .countdown_set(peripherals.virtual_timer.frequency_hz());
 
     let mut count: u32 = 0;
     loop {
