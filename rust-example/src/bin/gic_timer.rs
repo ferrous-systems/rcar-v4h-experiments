@@ -67,6 +67,7 @@ fn main() -> ! {
 
     let mut count: u32 = 0;
     loop {
+        defmt::info!("Main loop sleeping...");
         aarch32_cpu::asm::wfi();
         defmt::info!("Main loop wake up {}", count);
         count = count.wrapping_add(1);
@@ -79,7 +80,7 @@ fn irq_handler() {
     defmt::info!("> irq_handler()");
     while let Some(int_id) = GicCpuInterface::get_and_acknowledge_interrupt(InterruptGroup::Group1)
     {
-        defmt::info!("- Handling {}", defmt::Debug2Format(&int_id));
+        defmt::debug!("- Handling {}", defmt::Debug2Format(&int_id));
         // Re-enable interrupts
         //
         // NB: Don't do this until after you've talked to the GIC
@@ -94,7 +95,7 @@ fn irq_handler() {
             handle_sgi_irq();
         }
         aarch32_cpu::interrupt::disable();
-        defmt::info!("- Handled {}", defmt::Debug2Format(&int_id));
+        defmt::debug!("- Handled {}", defmt::Debug2Format(&int_id));
         GicCpuInterface::end_interrupt(int_id, InterruptGroup::Group1);
     }
     defmt::info!("< irq_handler()");
@@ -104,13 +105,13 @@ fn irq_handler() {
 fn handle_timer_irq() {
     defmt::info!("> handle_timer_irq()");
 
-    defmt::info!("--- Resetting timer...");
+    defmt::debug!("--- Resetting timer...");
 
     // trigger a timer in 1 second
     let mut vgt = unsafe { El1VirtualTimer::new() };
     vgt.countdown_set(vgt.countdown().wrapping_add(vgt.frequency_hz()));
 
-    defmt::info!("--- Sending SGI...");
+    defmt::debug!("--- Sending SGI...");
     GicCpuInterface::send_sgi(
         SGI_ID,
         SgiTarget::List {
