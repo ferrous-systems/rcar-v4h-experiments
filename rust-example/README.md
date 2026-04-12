@@ -12,19 +12,15 @@ features an [Renesas R8A779G0LA01BA SoC]. This SoC includes:
 
 [Renesas R8A779G0LA01BA SoC]: https://www.renesas.com/en/products/r-car-v4h/part-details/r8a779g2la01ba-g9
 
-This demo runs from RAM on the first Cortex-R52 lockstep pair. It initialises
-the MPU, checks the PLL configuration, and prints to a debug console inside the
-TRACE32 IDE using the Arm DCC protocol.
+This demo runs from RAM on Realtime Cluster 0, using one Cortex-R52 lockstep pair. Each example initialises
+the MPU, checks the PLL configuration, and logs using `defmt` over UART.
 
 ## Requirements
 
 * Rust
-* Lauterbach's TRACE32 for Arm
-* Lauterbach PowerView X50
+* E2 Studio for R-Car 2025.10
+* E2 Probe
 * The Renesas Whitehawk Board
-
-You also be able to load the firmware into RAM using Renesas E2 Studio for
-R-Car, or any other JTAG programmer compatible with the R-Car V4H platform.
 
 ## Compilation
 
@@ -37,10 +33,7 @@ cargo build
 
 ## Debugging
 
-To load and debug the examples, execute the
-[`./t32-scripts/start-r8a779g2-rtt0.cmm`](./t32-scripts/start-r8a779g2-rtt0.cmm)
-script in TRACE32 for Arm. You can modify the script to select which binary to load
-and run.
+To load and debug the examples, see the E2 Studio setup in [`DEBUGGING.md`](./DEBUGGING.md).
 
 ## Minimum Supported Rust Version (MSRV)
 
