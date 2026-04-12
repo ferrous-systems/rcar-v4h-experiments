@@ -22,7 +22,7 @@ We are running code on Realtime Core Cluster 0, equipped with a dual-core lockst
 
 ## defmt
 
-Logs encoded with [`defmt`](https://defmt.ferrous-systems.com) are sent to the mini-USB port on the WhiteHawk. This uses an FTDI chip which exports two COM ports - use the higher numbered of the two. A command line this should work:
+Logs encoded with [`defmt`](https://defmt.ferrous-systems.com) are sent to the mini-USB port on the WhiteHawk. This uses an FTDI chip which exports two COM ports - you might need to try both. A command line this should work:
 
 ```bash
 defmt-print -w -e ./target/armv8r-none-eabihf/debug/gic_timer serial --baud 921600 --path COM6
