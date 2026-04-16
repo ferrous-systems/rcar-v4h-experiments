@@ -1,8 +1,4 @@
-//! S32Z2 MPU set-up code
-//!
-//! The configuration of the MPU on this chip is *mandatory*. You cannot access
-//! any peripherals using the default MPU 'background' configuration that
-//! applies when the MPU is disabled.
+//! R8A779G2 MPU set-up code
 
 use aarch32_cpu::{
     self as _,
